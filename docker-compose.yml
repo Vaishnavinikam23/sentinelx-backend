@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: sentinelx-postgres
+    environment:
+      POSTGRES_DB: sentinelx
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: sentinelx-app
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
