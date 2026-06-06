@@ -55,5 +55,30 @@ public class ThreatDetectionService {
                 failedLoginTracker.put(ip, 0);
             }
         }
+        if ("SUSPICIOUS_PROCESS".equals(event.getEventType())) {
+
+            Alert alert = new Alert();
+
+            alert.setAlertType("SUSPICIOUS_PROCESS");
+            alert.setSeverity("HIGH");
+            alert.setSourceIp(event.getSourceIp());
+
+            alert.setDescription(
+                    event.getMessage()
+            );
+
+            alert.setCreatedAt(LocalDateTime.now());
+
+            alertRepository.save(alert);
+
+            messagingTemplate.convertAndSend(
+                    "/topic/alerts",
+                    alert
+            );
+
+            System.out.println(
+                    "SUSPICIOUS PROCESS ALERT GENERATED"
+            );
+        }
     }
 }

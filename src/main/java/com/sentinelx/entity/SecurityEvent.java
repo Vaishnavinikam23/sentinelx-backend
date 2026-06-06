@@ -27,4 +27,8 @@ public class SecurityEvent {
     private String message;
 
     private LocalDateTime timestamp;
+
+    private Integer riskScore;
+
+    private String threatLevel;
 }
